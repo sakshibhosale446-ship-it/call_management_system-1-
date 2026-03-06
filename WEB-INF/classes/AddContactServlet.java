@@ -24,12 +24,12 @@ public class AddContactServlet extends HttpServlet {
         String dob = request.getParameter("dob");
         String notes = request.getParameter("notes");
 
-        String url = "jdbc:mysql://localhost:3308/contact_management";
-        String dbUser = "root";
-        String dbPass = "mysql@123";
+        String url = "jdbc:postgresql://localhost:5432/contact_managemet";
+        String dbUser = "postgres";
+        String dbPass = "postgres";
 
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName("org.postgresql.Driver");
             Connection con = DriverManager.getConnection(url, dbUser, dbPass);
 
             // get user id

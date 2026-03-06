@@ -17,15 +17,15 @@ public class AdminViewUserContactsServlet extends HttpServlet {
 
         String username = request.getParameter("username");
 
-        String url = "jdbc:mysql://localhost:3308/contact_management";
-        String dbUser = "root";
-        String dbPass = "mysql@123";
+        String url = "jdbc:postgresql://localhost:5432/contact_managemet";
+        String dbUser = "postgres";
+        String dbPass = "postgres";
 
         ArrayList<String[]> contacts = new ArrayList<>();
         int userId = 0;
 
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName("org.postgresql.Driver");
             Connection con = DriverManager.getConnection(url, dbUser, dbPass);
 
             // GET USER ID

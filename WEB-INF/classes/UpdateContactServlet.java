@@ -16,11 +16,11 @@ public class UpdateContactServlet extends HttpServlet {
         String notes = request.getParameter("notes");
 
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName("org.postgresql.Driver");
             Connection con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3308/contact_management",
-                "root",
-                "mysql@123"
+                "jdbc:postgresql://localhost:5432/contact_managemet",
+                "postgres",
+                "postgres"
             );
 
             String sql = "UPDATE contacts SET name=?, phone=?, email=?, address=?, notes=? WHERE id=?";

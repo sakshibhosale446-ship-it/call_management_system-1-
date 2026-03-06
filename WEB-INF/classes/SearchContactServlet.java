@@ -23,14 +23,14 @@ protected void doGet(HttpServletRequest request, HttpServletResponse response)
         int userId = (int) session.getAttribute("userId");
         String keyword = request.getParameter("keyword");
 
-        String url = "jdbc:mysql://localhost:3308/contact_management";
-        String dbUser = "root";
-        String dbPass = "mysql@123";
+        String url = "jdbc:postgresql://localhost:5432/contact_managemet";
+        String dbUser = "postgres";
+        String dbPass = "postgres";
 
         ArrayList<String[]> contacts = new ArrayList<>();
 
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName("org.postgresql.Driver");
             Connection con = DriverManager.getConnection(url, dbUser, dbPass);
 
             String sql = "SELECT * FROM contacts WHERE user_id=? AND (name LIKE ? OR phone LIKE ?)";

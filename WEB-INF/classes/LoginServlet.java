@@ -11,12 +11,12 @@ public class LoginServlet extends HttpServlet {
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
-        String dbUrl = "jdbc:mysql://localhost:3308/contact_management";
-        String dbUser = "root";
-        String dbPass = "mysql@123";
+        String dbUrl = "jdbc:postgresql://localhost:5432/contact_managemet";
+        String dbUser = "postgres";
+        String dbPass = "postgres";
 
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName("org.postgresql.Driver");
             Connection con = DriverManager.getConnection(dbUrl, dbUser, dbPass);
 
             String sql = "SELECT id,role FROM users WHERE username=? AND password=?";

@@ -13,14 +13,14 @@ public class RegisterServlet extends HttpServlet {
         String role = "USER";   // default role
 
         try {
-            // Load MySQL driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            // Load PostgreSQL driver
+            Class.forName("org.postgresql.Driver");
 
             // DB connection
             Connection con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3308/contact_management",
-                "root",
-                "mysql@123"
+                "jdbc:postgresql://localhost:5432/contact_managemet",
+                "postgres",
+                "postgres"
             );
 
             // Insert user

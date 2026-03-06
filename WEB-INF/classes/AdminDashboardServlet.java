@@ -16,16 +16,16 @@ public class AdminDashboardServlet extends HttpServlet {
             return;
         }
 
-        String url = "jdbc:mysql://localhost:3308/contact_management";
-        String dbUser = "root";
-        String dbPass = "mysql@123";
+        String url = "jdbc:postgresql://localhost:5432/contact_managemet";
+        String dbUser = "postgres";
+        String dbPass = "postgres";
 
         int totalUsers = 0;
         int totalContacts = 0;
         ArrayList<String[]> contactsPerUser = new ArrayList<>();
 
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName("org.postgresql.Driver");
             Connection con = DriverManager.getConnection(url, dbUser, dbPass);
 
             // TOTAL USERS

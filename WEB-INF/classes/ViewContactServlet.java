@@ -21,11 +21,11 @@ public class ViewContactServlet extends HttpServlet {
         List<String[]> contacts = new ArrayList<>();
 
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName("org.postgresql.Driver");
             Connection con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3308/contact_management",
-                "root",
-                "mysql@123"
+                "jdbc:postgresql://localhost:5432/contact_managemet",
+                "postgres",
+                "postgres"
             );
 
             PreparedStatement ps = con.prepareStatement(
