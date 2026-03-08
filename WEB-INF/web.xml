@@ -19,6 +19,15 @@
         <url-pattern>/register</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+    <servlet-name>UserDashboardServlet</servlet-name>
+    <servlet-class>UserDashboardServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+    <servlet-name>UserDashboardServlet</servlet-name>
+    <url-pattern>/userDashboard</url-pattern>
+</servlet-mapping>
+
 <servlet>
     <servlet-name>AddContactServlet</servlet-name>
     <servlet-class>AddContactServlet</servlet-class>
@@ -93,5 +102,44 @@
     <url-pattern>/adminViewContacts</url-pattern>
 </servlet-mapping>
 
+<servlet>
+    <servlet-name>LogoutServlet</servlet-name>
+    <servlet-class>LogoutServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>LogoutServlet</servlet-name>
+    <url-pattern>/logout</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>AdminAddContactServlet</servlet-name>
+    <servlet-class>AdminAddContactServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AdminAddContactServlet</servlet-name>
+    <url-pattern>/adminAddContact</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>AdminEditContactServlet</servlet-name>
+    <servlet-class>AdminEditContactServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AdminEditContactServlet</servlet-name>
+    <url-pattern>/adminEditContact</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>AdminDeleteContactServlet</servlet-name>
+    <servlet-class>AdminDeleteContactServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AdminDeleteContactServlet</servlet-name>
+    <url-pattern>/adminDeleteContact</url-pattern>
+</servlet-mapping>
 
 </web-app>

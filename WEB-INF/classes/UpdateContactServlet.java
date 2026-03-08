@@ -36,7 +36,7 @@ public class UpdateContactServlet extends HttpServlet {
             ps.executeUpdate();
             con.close();
 
-            response.sendRedirect("viewContacts");
+            response.sendRedirect("/contact_management_system/viewContacts");
 
         } catch (Exception e) {
             e.printStackTrace();

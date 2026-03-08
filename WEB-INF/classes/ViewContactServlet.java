@@ -12,7 +12,7 @@ public class ViewContactServlet extends HttpServlet {
         HttpSession session = request.getSession(false);
 
         if (session == null || session.getAttribute("userId") == null) {
-            response.sendRedirect("login.html");
+            response.sendRedirect("/contact_management_system/login.html");
             return;
         }
 

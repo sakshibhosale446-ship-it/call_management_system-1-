@@ -36,9 +36,9 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("userId", userId); 
 
                 if ("ADMIN".equalsIgnoreCase(role)) {
-                    response.sendRedirect("adminDashboard");
+                    response.sendRedirect("/contact_management_system/adminDashboard");
                 } else {
-                    response.sendRedirect("index.html");
+                    response.sendRedirect("/contact_management_system/userDashboard");
                 }
 
             } else {

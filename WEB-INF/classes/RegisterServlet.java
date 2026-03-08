@@ -35,7 +35,7 @@ public class RegisterServlet extends HttpServlet {
             con.close();
 
             // Redirect to login
-            response.sendRedirect("login.html");
+            response.sendRedirect("/contact_management_system/login.html");
 
         } catch (SQLIntegrityConstraintViolationException e) {
             // Username already exists

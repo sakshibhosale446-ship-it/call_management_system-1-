@@ -1,108 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Login | Contact Management System</title>
-    <style>
-        html, body {
-    height: 100%;
-    margin: 0;
+<meta charset="UTF-8">
+<title>Call Management System — Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
-        body {
-            background-image:url("image2.jpg");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
 
-        .login-box {
-            background: white;
-            padding: 30px;
-            width: 350px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
+body{
+font-family:'DM Sans',sans-serif;
+background:#0D1B2A;
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+}
 
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-        }
+/* Main container */
 
-        label {
-            display: block;
-            margin-top: 10px;
-            font-weight: bold;
-        }
+.container{
+display:flex;
+width:900px;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 15px 45px rgba(0,0,0,0.4);
+}
 
-        input, select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
+/* Left panel */
 
-        button {
-            width: 100%;
-            margin-top: 20px;
-            padding: 12px;
-            background-color: #3498db;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
+.left-panel{
+background:#162235;
+padding:55px;
+width:45%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+color:#E8EFF7;
+}
 
-        button:hover {
-            background-color: #2980b9;
-        }
+.left-panel h1{
+font-family:'Playfair Display',serif;
+font-size:34px;
+margin-bottom:18px;
+}
 
-        .note {
-            margin-top: 15px;
-            font-size: 13px;
-            color: #555;
-            text-align: center;
-        }
-    </style>
+.left-panel span{
+color:#00C9A7;
+}
+
+.left-panel p{
+color:#9CA3AF;
+font-size:14px;
+line-height:1.7;
+}
+
+/* Right panel */
+
+.right-panel{
+background:#F8F6F2;
+padding:45px;
+flex:1;
+}
+
+/* Titles */
+
+.form-title{
+font-family:'Playfair Display',serif;
+font-size:30px;
+color:#0D1B2A;
+margin-bottom:6px;
+}
+
+.form-sub{
+color:#6B7280;
+font-size:14px;
+margin-bottom:30px;
+}
+
+/* Fields */
+
+.field{
+margin-bottom:18px;
+}
+
+label{
+font-size:12px;
+color:#374151;
+display:block;
+margin-bottom:6px;
+text-transform:uppercase;
+letter-spacing:0.5px;
+font-weight:600;
+}
+
+/* Inputs */
+
+input,select{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #D1D5DB;
+background:white;
+font-size:14px;
+outline:none;
+transition:0.2s;
+}
+
+input:focus,select:focus{
+border-color:#00C9A7;
+box-shadow:0 0 0 3px rgba(0,201,167,0.15);
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:14px;
+background:#00C9A7;
+border:none;
+border-radius:8px;
+color:#0D1B2A;
+font-weight:700;
+cursor:pointer;
+margin-top:12px;
+transition:0.25s;
+}
+
+button:hover{
+background:#00A88D;
+transform:translateY(-1px);
+box-shadow:0 6px 18px rgba(0,201,167,0.35);
+}
+
+/* Footer note */
+
+.note{
+margin-top:20px;
+font-size:13px;
+color:#6B7280;
+text-align:center;
+}
+
+</style>
 </head>
 
 <body>
 
+<div class="container">
 
-<div class="login-box">
-    <h2>Login</h2>
+<!-- Left branding -->
 
-    <form action="login" method="post" onsubmit="return validateLogin()">
+<div class="left-panel">
 
+<h1>Call<span>Flow</span></h1>
 
-        <label for="role">Login As</label>
-        <select name="role" id="role" >
-            <option value="">-- Select Role --</option>
-            <option value="admin">Admin</option>
-            <option value="user">User</option>
-        </select>
+<p>
+A smart call management platform designed to help organizations
+handle customer interactions efficiently. Monitor calls,
+manage contacts, and improve communication workflows.
+</p>
 
-        <label for="username">Username</label>
-        <input type="text" name="username" id="username" >
-
-        <label for="password">Password</label>
-        <input type="password" name="password" id="password">
-
-        <button type="submit">Login</button>
-    </form>
-
-    <div class="note">
-        Admin can create users.<br>
-        Users can update their own details.
-    </div>
 </div>
+
+
+<!-- Login Form -->
+
+<div class="right-panel">
+
+<h2 class="form-title">Login</h2>
+<p class="form-sub">Access your Call Management Dashboard</p>
+
+<form action="/contact_management_system/login" method="post" onsubmit="return validateLogin()">
+
+<div class="field">
+<label>Login As</label>
+<select name="role" id="role">
+<option value="">Select Role</option>
+<option value="admin">Admin</option>
+<option value="user">User</option>
+</select>
+</div>
+
+<div class="field">
+<label>Username</label>
+<input type="text" name="username" id="username">
+</div>
+
+<div class="field">
+<label>Password</label>
+<input type="password" name="password" id="password">
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+<div class="note">
+Admin can create users.<br>
+Users can update their own details.
+</div>
+
+</div>
+
+</div>
+
 <script src="login.js"></script>
 
 </body>

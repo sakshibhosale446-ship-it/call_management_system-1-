@@ -1,116 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Search Contact | Contact Management System</title>
+<meta charset="UTF-8">
+<title>Search Contact | Call Management System</title>
 
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100vh;
-            background: linear-gradient(to right, #2c3e50, #3498db);
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-        .search-box {
-            background: #ffffff;
-            width: 380px;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 0 15px rgba(0,0,0,0.25);
-        }
+<style>
 
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #2c3e50;
-        }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
-        label {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 6px;
-            color: #333;
-        }
+body{
+font-family:'DM Sans',sans-serif;
+background:#0D1B2A;
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+}
 
-        input[type="text"] {
-            width: 100%;
-            padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            font-size: 15px;
-        }
+/* Main container */
 
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #3498db;
-        }
+.container{
+display:flex;
+width:900px;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 15px 45px rgba(0,0,0,0.4);
+}
 
-        button {
-            width: 100%;
-            margin-top: 20px;
-            padding: 12px;
-            background-color: #3498db;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
+/* Left panel */
 
-        button:hover {
-            background-color: #2980b9;
-        }
+.left-panel{
+background:#162235;
+padding:55px;
+width:45%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+color:#E8EFF7;
+}
 
-        .hint {
-            margin-top: 15px;
-            font-size: 13px;
-            color: #666;
-            text-align: center;
-        }
+.left-panel h1{
+font-family:'Playfair Display',serif;
+font-size:34px;
+margin-bottom:18px;
+}
 
-        .back-link {
-            margin-top: 15px;
-            text-align: center;
-        }
+.left-panel span{
+color:#00C9A7;
+}
 
-        .back-link a {
-            text-decoration: none;
-            color: #3498db;
-            font-weight: bold;
-        }
+.left-panel p{
+color:#9CA3AF;
+font-size:14px;
+line-height:1.7;
+}
 
-        .back-link a:hover {
-            text-decoration: underline;
-        }
-    </style>
+/* Right panel */
+
+.right-panel{
+background:#F8F6F2;
+padding:45px;
+flex:1;
+}
+
+/* Titles */
+
+.form-title{
+font-family:'Playfair Display',serif;
+font-size:30px;
+color:#0D1B2A;
+margin-bottom:6px;
+}
+
+.form-sub{
+color:#6B7280;
+font-size:14px;
+margin-bottom:30px;
+}
+
+/* Fields */
+
+.field{
+margin-bottom:18px;
+}
+
+label{
+font-size:12px;
+color:#374151;
+display:block;
+margin-bottom:6px;
+text-transform:uppercase;
+letter-spacing:0.5px;
+font-weight:600;
+}
+
+/* Inputs */
+
+input,textarea,select{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #D1D5DB;
+background:white;
+font-size:14px;
+outline:none;
+transition:0.2s;
+font-family:'DM Sans',sans-serif;
+}
+
+input:focus,textarea:focus,select:focus{
+border-color:#00C9A7;
+box-shadow:0 0 0 3px rgba(0,201,167,0.15);
+}
+
+textarea{
+resize:vertical;
+min-height:80px;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:14px;
+background:#00C9A7;
+border:none;
+border-radius:8px;
+color:#0D1B2A;
+font-weight:700;
+cursor:pointer;
+margin-top:12px;
+transition:0.25s;
+}
+
+button:hover{
+background:#00A88D;
+transform:translateY(-1px);
+box-shadow:0 6px 18px rgba(0,201,167,0.35);
+}
+
+/* Footer note */
+
+.note{
+margin-top:20px;
+font-size:13px;
+color:#6B7280;
+text-align:center;
+}
+
+.note a{
+color:#00C9A7;
+text-decoration:none;
+font-weight:600;
+}
+
+.note a:hover{
+text-decoration:underline;
+}
+
+.hint{
+margin-top:15px;
+font-size:13px;
+color:#9CA3AF;
+text-align:center;
+}
+
+</style>
 </head>
 
 <body>
 
-<div class="search-box">
-    <h2>Search Contact</h2>
+<div class="container">
 
-    <form action="searchContact" method="post">
+<!-- Left branding -->
 
-        <label for="keyword">Name or Phone Number</label>
-        <input type="text" id="keyword" name="keyword"
-               placeholder="Enter name or phone number" required>
+<div class="left-panel">
 
-        <button type="submit">🔍 Search</button>
-    </form>
+<h1>Call<span>Flow</span></h1>
 
-    <div class="hint">
-        You can search using full or partial name / phone number
-    </div>
+<p>
+A smart contact management platform designed to help you 
+efficiently manage and organize all your important contacts 
+in one place. Add, update, and delete contacts with ease.
+</p>
 
-    <div class="back-link">
-        <a href="index.html">⬅ Back to Home</a>
-    </div>
+</div>
+
+
+<!-- Search Contact Form -->
+
+<div class="right-panel">
+
+<h2 class="form-title">Search Contact</h2>
+<p class="form-sub">Find contacts by name or phone number</p>
+
+<form action="/contact_management_system/searchContact" method="post">
+
+<div class="field">
+<label>Name or Phone Number</label>
+<input type="text" name="keyword" placeholder="Enter name or phone number" required>
+</div>
+
+<button type="submit">🔍 Search</button>
+
+</form>
+
+<p class="hint">You can search using full or partial name / phone number</p>
+
+<div class="note">
+<a href="/contact_management_system/userDashboard">⬅ Back to Dashboard</a>
+</div>
+
+</div>
+
 </div>
 
 </body>

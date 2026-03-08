@@ -11,7 +11,7 @@ public class AdminViewUserContactsServlet extends HttpServlet {
 
         HttpSession session = request.getSession(false);
         if (session == null || !"ADMIN".equals(session.getAttribute("role"))) {
-            response.sendRedirect("login.html");
+            response.sendRedirect("/contact_management_system/login.html");
             return;
         }
 

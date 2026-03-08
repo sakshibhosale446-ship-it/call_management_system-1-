@@ -11,7 +11,7 @@ public class AddContactServlet extends HttpServlet {
         HttpSession session = request.getSession(false);
 
         if (session == null || session.getAttribute("username") == null) {
-            response.sendRedirect("login.html");
+            response.sendRedirect("/contact_management_system/login.html");
             return;
         }
 
@@ -58,11 +58,11 @@ public class AddContactServlet extends HttpServlet {
             }
 
             con.close();
-            response.sendRedirect("index.html");
+            response.sendRedirect("/contact_management_system/userDashboard");
 
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendRedirect("addContact.html?error=true");
+            response.sendRedirect("/contact_management_system/addContact.html?error=true");
         }
     }
 }
